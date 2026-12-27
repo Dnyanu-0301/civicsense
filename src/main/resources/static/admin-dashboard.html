@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicSense | Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7fc;
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #102c59, #2457a6);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #b9dcff;
+        }
+
+        .logout-btn {
+            background: #e74c5b;
+            border: none;
+            color: white;
+            padding: 10px 19px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c93645;
+            transform: translateY(-2px);
+        }
+
+        .admin-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 40px 25px;
+            min-height: 70vh;
+        }
+
+        .admin-welcome {
+            background: linear-gradient(120deg, #102c59, #347bd0);
+            color: white;
+            padding: 38px;
+            border-radius: 16px;
+            margin-bottom: 35px;
+            box-shadow: 0 7px 20px rgba(24, 59, 114, 0.15);
+        }
+
+        .admin-welcome h1 {
+            font-size: 31px;
+            margin-bottom: 12px;
+        }
+
+        .admin-welcome p {
+            color: #e0edff;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .section-title {
+            color: #183b72;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 28px 20px;
+            border-radius: 13px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(24, 59, 114, 0.07);
+            border: 1px solid #e8edf5;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(24, 59, 114, 0.12);
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 35px;
+            margin-bottom: 9px;
+        }
+
+        .stat-card p {
+            color: #63748a;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .pending h2 {
+            color: #d69e00;
+        }
+
+        .progress h2 {
+            color: #2875c7;
+        }
+
+        .resolved h2 {
+            color: #18834b;
+        }
+
+        .stats-message {
+            color: #c0392b;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 30px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(24, 59, 114, 0.07);
+            border: 1px solid #e8edf5;
+            transition: 0.3s;
+        }
+
+        .admin-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(24, 59, 114, 0.12);
+        }
+
+        .card-icon {
+            width: 55px;
+            height: 55px;
+            background: #e8f1ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .admin-card h3 {
+            color: #183b72;
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .admin-card p {
+            color: #65758a;
+            margin-bottom: 22px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #183b72, #3479d1);
+            color: white;
+            text-decoration: none;
+            padding: 12px 21px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 13px rgba(36, 87, 197, 0.2);
+        }
+
+        footer {
+            background: #102c59;
+            color: #dce8f8;
+            text-align: center;
+            padding: 21px;
+            font-size: 14px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 750px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-welcome {
+                padding: 28px;
+            }
+
+            .admin-welcome h1 {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            nav {
+                padding: 16px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .admin-container {
+                padding: 25px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">CivicSense Admin</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+
+            <button type="button" class="logout-btn" id="adminLogout">
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <h1>Welcome, Admin!</h1>
+
+            <p>
+                Manage citizen complaints, monitor civic issues
+                and help build a better community.
+            </p>
+        </section>
+
+        <section>
+
+            <h2 class="section-title">Complaint Statistics</h2>
+
+            <p id="statsMessage" class="stats-message"></p>
+
+            <div class="stats">
+
+                <div class="stat-card pending">
+                    <div class="stat-icon">⏳</div>
+                    <h2 id="pendingCount">0</h2>
+                    <p>Pending Complaints</p>
+                </div>
+
+                <div class="stat-card progress">
+                    <div class="stat-icon">🔄</div>
+                    <h2 id="progressCount">0</h2>
+                    <p>In Progress</p>
+                </div>
+
+                <div class="stat-card resolved">
+                    <div class="stat-icon">✅</div>
+                    <h2 id="resolvedCount">0</h2>
+                    <p>Resolved Complaints</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2 class="section-title">Admin Services</h2>
+
+            <div class="cards">
+
+                <div class="admin-card">
+
+                    <div class="card-icon">📋</div>
+
+                    <h3>All Complaints</h3>
+
+                    <p>
+                        View citizen complaints, check issue details
+                        and update complaint status.
+                    </p>
+
+                    <a href="/admin-complaints.html" class="btn">
+                        View Complaints →
+                    </a>
+
+                </div>
+
+                <div class="admin-card">
+
+                    <div class="card-icon">👥</div>
+
+                    <h3>Manage Users</h3>
+
+                    <p>
+                        View registered citizens and manage
+                        user information.
+                    </p>
+
+                    <a href="/admin-users.html" class="btn">
+                        View Users →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CivicSense. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        // LOAD COMPLAINT STATISTICS
+
+        async function loadStatistics() {
+
+            try {
+
+                const response = await fetch("/api/issues");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load statistics");
+                }
+
+                const issues = await response.json();
+
+                let pending = 0;
+                let progress = 0;
+                let resolved = 0;
+
+                issues.forEach(function(issue) {
+
+                    const status = (issue.status || "").toUpperCase();
+
+                    if (status === "PENDING") {
+
+                        pending++;
+
+                    } else if (
+                        status === "IN_PROGRESS" ||
+                        status === "IN PROGRESS"
+                    ) {
+
+                        progress++;
+
+                    } else if (status === "RESOLVED") {
+
+                        resolved++;
+
+                    }
+
+                });
+
+                document.getElementById("pendingCount").textContent =
+                    pending;
+
+                document.getElementById("progressCount").textContent =
+                    progress;
+
+                document.getElementById("resolvedCount").textContent =
+                    resolved;
+
+                document.getElementById("statsMessage").textContent = "";
+
+            } catch (error) {
+
+                document.getElementById("statsMessage").textContent =
+                    "Unable to load complaint statistics.";
+
+            }
+
+        }
+
+
+        // ADMIN LOGOUT
+
+        document.getElementById("adminLogout").addEventListener(
+            "click",
+            async function() {
+
+                try {
+
+                    const response = await fetch(
+                        "/api/admin/auth/logout",
+                        {
+                            method: "POST"
+                        }
+                    );
+
+                    if (response.ok) {
+
+                        window.location.replace("/admin-login.html");
+
+                    } else {
+
+                        alert("Logout failed. Please try again.");
+
+                    }
+
+                } catch (error) {
+
+                    alert("Server connection error.");
+
+                }
+
+            }
+        );
+
+
+        // INITIALIZE DASHBOARD
+
+        loadStatistics();
+
+    </script>
+
+</body>
+</html>

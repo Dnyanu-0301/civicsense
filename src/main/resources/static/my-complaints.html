@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints | CivicSense</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7fc;
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #102c59, #2457a6);
+            color: white;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        nav h2 {
+            font-size: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #b9dcff;
+        }
+
+        .logout-button {
+            background: #e74c5b;
+            color: white;
+            border: none;
+            padding: 10px 19px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .logout-button:hover {
+            background: #c93645;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 22px;
+            min-height: 65vh;
+        }
+
+        .heading {
+            background: linear-gradient(135deg, #e4efff, #f7faff);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #2457c5;
+        }
+
+        .heading h1 {
+            color: #183b72;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #52647b;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .complaint-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 13px;
+            box-shadow: 0 4px 16px rgba(24, 59, 114, 0.08);
+            border: 1px solid #e7edf5;
+            transition: 0.3s;
+        }
+
+        .complaint-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(24, 59, 114, 0.13);
+        }
+
+        .complaint-card h3 {
+            color: #183b72;
+            font-size: 21px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e8edf5;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint-card p {
+            line-height: 1.7;
+            margin: 10px 0;
+            color: #46566b;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint-card strong {
+            color: #263e60;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        .PENDING {
+            background: #fff1cc;
+            color: #875b00;
+        }
+
+        .IN_PROGRESS {
+            background: #dceaff;
+            color: #1552a0;
+        }
+
+        .RESOLVED {
+            background: #d8f3e4;
+            color: #17643a;
+        }
+
+        .message {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 13px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(24, 59, 114, 0.07);
+            border: 1px solid #e7edf5;
+        }
+
+        .message h3 {
+            color: #183b72;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .message p {
+            color: #65758a;
+            line-height: 1.6;
+        }
+
+        .submit-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #2457c5, #3986e8);
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .submit-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(36, 87, 197, 0.25);
+        }
+
+        .complaint-image {
+            max-width: 280px;
+            max-height: 200px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+            margin-top: 18px;
+            border-radius: 10px;
+            border: 1px solid #e1e8f0;
+        }
+
+        footer {
+            background: #102c59;
+            text-align: center;
+            padding: 20px;
+            color: #dce8f8;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 16px 5%;
+            }
+
+            nav h2 {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                gap: 13px;
+                flex-wrap: wrap;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .heading {
+                padding: 22px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .complaint-card {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>CivicSense</h2>
+
+        <div class="nav-links">
+            <a href="/dashboard.html">Dashboard</a>
+
+            <button class="logout-button" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>My Complaints</h1>
+            <p>
+                View and track the status of complaints submitted by you.
+                Stay updated on the progress of your civic issues.
+            </p>
+        </div>
+
+        <div id="complaintsContainer">
+            <div class="message">
+                <h3>Loading...</h3>
+                <p>Please wait while we fetch your complaints.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CivicSense. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        async function loadMyComplaints() {
+
+            const container =
+                document.getElementById("complaintsContainer");
+
+            try {
+
+                const response = await fetch("/api/issues/my");
+
+                if (response.status === 401 ||
+                    response.status === 403) {
+
+                    window.location.href = "/login.html";
+                    return;
+                }
+
+                if (!response.ok) {
+
+                    container.textContent =
+                        "Unable to load complaints. Please try again.";
+
+                    return;
+                }
+
+                const complaints = await response.json();
+
+                container.innerHTML = "";
+
+                if (complaints.length === 0) {
+
+                    const message = document.createElement("div");
+                    message.className = "message";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = "No Complaints Found";
+
+                    const paragraph = document.createElement("p");
+                    paragraph.textContent =
+                        "You have not submitted any complaints yet.";
+
+                    const link = document.createElement("a");
+                    link.href = "/complaint.html";
+                    link.className = "submit-link";
+                    link.textContent = "Submit Complaint";
+
+                    message.append(heading, paragraph, link);
+                    container.appendChild(message);
+
+                    return;
+                }
+
+                complaints.forEach(function(issue) {
+
+                    const card = document.createElement("div");
+                    card.className = "complaint-card";
+
+                    const title = document.createElement("h3");
+                    title.textContent =
+                        issue.title || "Untitled Complaint";
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        "Description: " +
+                        (issue.description || "Not available");
+
+                    const category = document.createElement("p");
+                    category.textContent =
+                        "Category: " +
+                        (issue.category || "Not specified");
+
+                    const location = document.createElement("p");
+                    location.textContent =
+                        "Location: " +
+                        (issue.location || "Not specified");
+
+                    const statusLabel = document.createElement("p");
+                    statusLabel.textContent = "Status: ";
+
+                    const status = document.createElement("span");
+
+                    const currentStatus =
+                        issue.status || "PENDING";
+
+                    status.className =
+                        "status " + currentStatus;
+
+                    status.textContent =
+                        currentStatus.replace("_", " ");
+
+                    statusLabel.appendChild(status);
+
+                    const date = document.createElement("p");
+                    date.textContent =
+                        "Submitted: " +
+                        (issue.createdAt
+                            ? new Date(issue.createdAt).toLocaleString()
+                            : "Not available");
+
+                    card.append(
+                        title,
+                        description,
+                        category,
+                        location,
+                        statusLabel,
+                        date
+                    );
+
+                    if (issue.imageUrl) {
+
+                        const image = document.createElement("img");
+
+                        image.src = issue.imageUrl;
+                        image.alt = "Complaint image";
+                        image.className = "complaint-image";
+
+                        card.appendChild(image);
+                    }
+
+                    container.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                container.textContent =
+                    "Server connection failed. Please try again.";
+
+            }
+        }
+
+        async function logout() {
+
+            try {
+
+                const response = await fetch("/api/auth/logout", {
+                    method: "POST"
+                });
+
+                if (response.ok) {
+
+                    window.location.href = "/login.html";
+
+                } else {
+
+                    alert("Logout failed. Please try again.");
+
+                }
+
+            } catch (error) {
+
+                alert("Server connection failed.");
+
+            }
+        }
+
+        loadMyComplaints();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicSense | Admin Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf2ff, #f7faff);
+            min-height: 100vh;
+            color: #263445;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #102c59, #2457a6);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #b9dcff;
+        }
+
+        .login-container {
+            max-width: 440px;
+            width: calc(100% - 35px);
+            margin: 65px auto;
+            padding: 38px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 28px rgba(24, 59, 114, 0.12);
+            border: 1px solid #e6edf7;
+        }
+
+        .admin-icon {
+            width: 75px;
+            height: 75px;
+            background: #e7f0ff;
+            color: #2457a6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 18px;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #183b72;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #344b68;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #ccd7e6;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #3986e8;
+            box-shadow: 0 0 0 3px rgba(57, 134, 232, 0.12);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #183b72, #3479d1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 8px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(36, 87, 197, 0.25);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .security-note {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid #e8edf5;
+            text-align: center;
+            color: #77869a;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #63748a;
+            font-size: 13px;
+        }
+
+        @media (max-width: 500px) {
+            nav {
+                padding: 16px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .login-container {
+                margin: 40px auto;
+                padding: 27px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">CivicSense Admin</div>
+        <a href="/">Home</a>
+    </nav>
+
+    <main class="login-container">
+
+        <div class="admin-icon">🔐</div>
+
+        <h2>Admin Login</h2>
+
+        <p class="subtitle">
+            Welcome back! Login to access the CivicSense Administration Panel.
+        </p>
+
+        <form id="adminLoginForm">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter admin email"
+                    autocomplete="username"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter admin password"
+                    autocomplete="current-password"
+                    required>
+            </div>
+
+            <button type="submit" class="btn" id="loginButton">
+                Admin Login
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <div class="security-note">
+            🔒 Secure Administration Access
+            <br>
+            Authorized administrators only.
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CivicSense. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        document.getElementById("adminLoginForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+            const loginButton = document.getElementById("loginButton");
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+
+            message.innerText = "";
+
+            try {
+
+                const response = await fetch("/api/admin/auth/login", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+
+                    message.innerText = "Admin Login Successful!";
+                    message.style.color = "green";
+
+                    setTimeout(function() {
+
+                        window.location.href = "/admin-dashboard.html";
+
+                    }, 1500);
+
+                } else {
+
+                    message.innerText =
+                        "Invalid Admin Email or Password.";
+
+                    message.style.color = "red";
+
+                    loginButton.disabled = false;
+                    loginButton.textContent = "Admin Login";
+
+                }
+
+            } catch (error) {
+
+                message.innerText =
+                    "Server error. Please try again.";
+
+                message.style.color = "red";
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Admin Login";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

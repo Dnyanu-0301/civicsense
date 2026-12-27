@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Users | CivicSense Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7fc;
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #102a43, #183b56);
+            color: white;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #dbeafe;
+            font-size: 15px;
+        }
+
+        nav {
+            background: #102a43;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 15px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 17px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #2583c5;
+        }
+
+        .users-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h2 {
+            color: #183b56;
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .users-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .user-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(15, 42, 67, 0.06);
+            transition: 0.3s;
+        }
+
+        .user-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(15, 42, 67, 0.11);
+        }
+
+        .user-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #e0efff;
+            color: #185a96;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        .user-card h3 {
+            color: #183b56;
+            font-size: 20px;
+            margin-bottom: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .user-detail {
+            padding: 12px 0;
+            border-top: 1px solid #edf1f5;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        .user-detail strong {
+            display: block;
+            color: #183b56;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .loading-message,
+        .empty-message,
+        .error-message {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            grid-column: 1 / -1;
+        }
+
+        .error-message {
+            color: #dc2626;
+        }
+
+        footer {
+            background: #102a43;
+            color: #dbeafe;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 23px;
+            }
+
+            nav {
+                gap: 5px;
+            }
+
+            nav a {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            .users-container {
+                margin: 25px auto;
+                padding: 0 14px;
+            }
+
+            .page-heading h2 {
+                font-size: 23px;
+            }
+
+            .users-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CivicSense Admin Panel</h1>
+        <p>Manage and monitor registered citizens</p>
+    </header>
+
+    <nav>
+        <a href="/admin-dashboard.html">Dashboard</a>
+        <a href="/admin-complaints.html">All Complaints</a>
+        <a href="/admin-users.html" class="active">Manage Users</a>
+        <a href="/">Home</a>
+    </nav>
+
+    <div class="users-container">
+
+        <div class="page-heading">
+            <h2>Manage Registered Users</h2>
+            <p>View citizens registered on the CivicSense platform.</p>
+        </div>
+
+        <div id="usersList" class="users-grid">
+            <p class="loading-message">Loading users...</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 CivicSense | Smart Civic Complaint Management System</p>
+    </footer>
+
+    <script>
+
+        async function loadUsers() {
+
+            const container = document.getElementById("usersList");
+
+            container.innerHTML =
+                '<p class="loading-message">Loading users...</p>';
+
+            try {
+
+                const response = await fetch("/api/users");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load users");
+                }
+
+                const users = await response.json();
+
+                container.innerHTML = "";
+
+                if (!Array.isArray(users) || users.length === 0) {
+
+                    container.innerHTML =
+                        '<p class="empty-message">No registered users found.</p>';
+
+                    return;
+                }
+
+                users.forEach(function(user) {
+
+                    const card = document.createElement("div");
+                    card.className = "user-card";
+
+                    const icon = document.createElement("div");
+                    icon.className = "user-icon";
+                    icon.textContent = "👤";
+
+                    const name = document.createElement("h3");
+                    name.textContent = user.fullName || "Unknown User";
+
+                    const email = document.createElement("div");
+                    email.className = "user-detail";
+
+                    const emailLabel = document.createElement("strong");
+                    emailLabel.textContent = "EMAIL ADDRESS";
+
+                    const emailValue = document.createElement("span");
+                    emailValue.textContent = user.email || "Not available";
+
+                    email.appendChild(emailLabel);
+                    email.appendChild(emailValue);
+
+                    const mobile = document.createElement("div");
+                    mobile.className = "user-detail";
+
+                    const mobileLabel = document.createElement("strong");
+                    mobileLabel.textContent = "MOBILE NUMBER";
+
+                    const mobileValue = document.createElement("span");
+                    mobileValue.textContent = user.mobile || "Not available";
+
+                    mobile.appendChild(mobileLabel);
+                    mobile.appendChild(mobileValue);
+
+                    const address = document.createElement("div");
+                    address.className = "user-detail";
+
+                    const addressLabel = document.createElement("strong");
+                    addressLabel.textContent = "ADDRESS";
+
+                    const addressValue = document.createElement("span");
+                    addressValue.textContent = user.address || "Not available";
+
+                    address.appendChild(addressLabel);
+                    address.appendChild(addressValue);
+
+                    card.appendChild(icon);
+                    card.appendChild(name);
+                    card.appendChild(email);
+                    card.appendChild(mobile);
+                    card.appendChild(address);
+
+                    container.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                container.innerHTML =
+                    '<p class="error-message">Unable to load users. Please try again.</p>';
+
+            }
+
+        }
+
+        loadUsers();
+
+    </script>
+
+</body>
+</html>

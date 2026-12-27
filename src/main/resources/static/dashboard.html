@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Dashboard | CivicSense</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f3f6fc;
+        }
+
+        .dashboard-navbar {
+            background: #12336b;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .dashboard-navbar .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-actions a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .nav-actions a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .logout-button {
+            background: #e5484d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout-button:hover {
+            background: #c92d35;
+            transform: translateY(-2px);
+        }
+
+        .dashboard-container {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome-section {
+            background: linear-gradient(120deg, #12336b, #2875c7);
+            color: white;
+            padding: 45px 30px;
+            border-radius: 18px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 22px rgba(18,51,107,0.15);
+        }
+
+        .welcome-section h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p {
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .section-heading {
+            color: #12336b;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+            transition: 0.3s;
+            border: 1px solid #edf1f7;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(18,51,107,0.12);
+        }
+
+        .card-icon {
+            width: 58px;
+            height: 58px;
+            background: #eaf2ff;
+            color: #12336b;
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card h3 {
+            color: #12336b;
+            font-size: 20px;
+            margin-bottom: 13px;
+        }
+
+        .dashboard-card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+            min-height: 70px;
+            margin-bottom: 22px;
+        }
+
+        .dashboard-card a {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #12336b;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .dashboard-card a:hover {
+            background: #2875c7;
+        }
+
+        .dashboard-footer {
+            text-align: center;
+            padding: 22px;
+            margin-top: 55px;
+            background: #12336b;
+            color: white;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-navbar {
+                flex-direction: column;
+            }
+
+            .welcome-section {
+                padding: 30px 22px;
+            }
+
+            .welcome-section h1 {
+                font-size: 26px;
+            }
+
+            .nav-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="dashboard-navbar">
+
+        <div class="logo">
+            CivicSense
+        </div>
+
+        <div class="nav-actions">
+
+            <a href="/">Home</a>
+
+            <button class="logout-button" onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <h1>Welcome, Citizen!</h1>
+
+            <p>
+                Welcome to your CivicSense Dashboard.
+                Your voice matters in building a better city.
+                Report civic issues, submit complaints and
+                track their progress easily.
+            </p>
+
+        </section>
+
+        <!-- Citizen Services -->
+        <section>
+
+            <h2 class="section-heading">Citizen Services</h2>
+
+            <p class="section-subtitle">
+                Choose a service to get started.
+            </p>
+
+            <div class="dashboard-cards">
+
+                <!-- Submit Complaint -->
+                <div class="dashboard-card">
+
+                    <div class="card-icon">📝</div>
+
+                    <h3>Submit Complaint</h3>
+
+                    <p>
+                        Report problems related to roads,
+                        water, electricity and other civic services.
+                    </p>
+
+                    <a href="/complaint.html">
+                        Submit Complaint
+                    </a>
+
+                </div>
+
+                <!-- My Complaints -->
+                <div class="dashboard-card">
+
+                    <div class="card-icon">📋</div>
+
+                    <h3>My Complaints</h3>
+
+                    <p>
+                        View the complaints submitted by you
+                        and check their current status.
+                    </p>
+
+                    <a href="/my-complaints.html">
+                        View Complaints
+                    </a>
+
+                </div>
+
+                <!-- Track Complaint -->
+                <div class="dashboard-card">
+
+                    <div class="card-icon">📊</div>
+
+                    <h3>Track Complaint</h3>
+
+                    <p>
+                        Track the progress of your submitted
+                        civic complaints and stay updated.
+                    </p>
+
+                    <a href="/my-complaints.html">
+                        Track Now
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+
+        <p>© 2026 CivicSense. All Rights Reserved.</p>
+
+    </footer>
+
+    <!-- Logout Functionality -->
+    <script>
+
+        async function logout() {
+
+            try {
+
+                const response = await fetch("/api/auth/logout", {
+                    method: "POST"
+                });
+
+                if (response.ok) {
+
+                    window.location.href = "/login.html";
+
+                } else {
+
+                    alert("Logout failed. Please try again.");
+
+                }
+
+            } catch (error) {
+
+                alert("Server connection failed.");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

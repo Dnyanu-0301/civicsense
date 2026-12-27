@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicSense | Citizen Portal</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">CivicSense</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="/login.html">Citizen Login</a>
+            <a href="/register.html">Register</a>
+            <a href="/admin-login.html">Admin Login</a>
+        </div>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>Your City, Your Voice</h1>
+
+        <p>
+            Report civic issues. Track complaints.
+            Build a better community.
+        </p>
+
+        <a href="/register.html" class="btn">Get Started</a>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+
+        <h2>Welcome to CivicSense</h2>
+
+        <p style="margin-top: 15px;">
+            CivicSense is a citizen complaint management platform
+            that connects citizens and local authorities.
+        </p>
+
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+
+        <h2>Our Services</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Submit Complaint</h3>
+                <p>
+                    Report road, water, garbage and other
+                    civic problems.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Track Complaint</h3>
+                <p>
+                    Check the latest status of your
+                    submitted complaints.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Quick Response</h3>
+                <p>
+                    Help authorities identify and resolve
+                    civic issues.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>© 2026 CivicSense. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicSense | Citizen Login</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf2ff, #f5f8ff);
+        }
+
+        .login-navbar {
+            background: #12336b;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .login-navbar .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .login-navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 18px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .login-navbar a:hover {
+            background: white;
+            color: #12336b;
+        }
+
+        .login-wrapper {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 15px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 40px 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(18, 51, 107, 0.12);
+        }
+
+        .login-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 18px;
+            background: #eaf2ff;
+            color: #12336b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #12336b;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #263b5e;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d5deeb;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #2875c7;
+            box-shadow: 0 0 0 3px rgba(40,117,199,0.12);
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(120deg, #12336b, #2875c7);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-container button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(18,51,107,0.2);
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #2875c7;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        .login-footer {
+            text-align: center;
+            padding: 18px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 22px;
+            }
+
+            .login-container h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="login-navbar">
+        <div class="logo">CivicSense</div>
+        <a href="/">Home</a>
+    </nav>
+
+    <!-- Login Section -->
+    <div class="login-wrapper">
+
+        <div class="login-container">
+
+            <div class="login-icon">👤</div>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="login-subtitle">
+                Login to your CivicSense citizen account
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        required
+                        placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        required
+                        placeholder="Enter your password">
+                </div>
+
+                <button type="submit" id="loginButton">
+                    Login to Account
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+            <p class="register-link">
+                Don't have an account?
+                <a href="/register.html">Create Account</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="login-footer">
+        © 2026 CivicSense. All Rights Reserved.
+    </footer>
+
+    <!-- Login Functionality -->
+    <script>
+        document.getElementById("loginForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+            const button = document.getElementById("loginButton");
+
+            button.disabled = true;
+            button.innerText = "Logging in...";
+
+            try {
+
+                const response = await fetch("/api/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+
+                    message.innerText =
+                        "Login Successful! Welcome " + result.fullName;
+
+                    message.style.color = "green";
+
+                    setTimeout(function() {
+                        window.location.href = "/dashboard.html";
+                    }, 1500);
+
+                } else {
+
+                    message.innerText = "Invalid email or password.";
+                    message.style.color = "red";
+
+                    button.disabled = false;
+                    button.innerText = "Login to Account";
+                }
+
+            } catch (error) {
+
+                message.innerText = "Server error. Please try again.";
+                message.style.color = "red";
+
+                button.disabled = false;
+                button.innerText = "Login to Account";
+            }
+
+        });
+    </script>
+
+</body>
+</html>

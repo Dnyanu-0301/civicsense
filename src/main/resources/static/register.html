@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicSense | Create Account</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf2ff, #f5f8ff);
+        }
+
+        .register-navbar {
+            background: #12336b;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .register-navbar .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .register-navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 18px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .register-navbar a:hover {
+            background: white;
+            color: #12336b;
+        }
+
+        .register-wrapper {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 15px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 38px 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(18,51,107,0.12);
+        }
+
+        .register-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 18px;
+            background: #eaf2ff;
+            color: #12336b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+        }
+
+        .register-container h2 {
+            text-align: center;
+            color: #12336b;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .register-subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 27px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #263b5e;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5deeb;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #2875c7;
+            box-shadow: 0 0 0 3px rgba(40,117,199,0.12);
+        }
+
+        .register-container button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            background: linear-gradient(120deg, #12336b, #2875c7);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-container button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(18,51,107,0.2);
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 23px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #2875c7;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .register-footer {
+            text-align: center;
+            padding: 18px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 28px 22px;
+            }
+
+            .register-container h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="register-navbar">
+
+        <div class="logo">CivicSense</div>
+
+        <a href="/">Home</a>
+
+    </nav>
+
+    <!-- Registration Section -->
+    <div class="register-wrapper">
+
+        <div class="register-container">
+
+            <div class="register-icon">👤</div>
+
+            <h2>Create Your Account</h2>
+
+            <p class="register-subtitle">
+                Join CivicSense and make your city better.
+            </p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="mobile"
+                        placeholder="Enter 10 digit mobile number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create your password"
+                        minlength="6"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input
+                        type="text"
+                        id="address"
+                        placeholder="Enter your address"
+                        required>
+                </div>
+
+                <button type="submit" id="registerButton">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="/login.html">Login</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="register-footer">
+        © 2026 CivicSense. All Rights Reserved.
+    </footer>
+
+    <!-- Registration Functionality -->
+    <script>
+
+        document.getElementById("registerForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const user = {
+                fullName: document.getElementById("fullName").value,
+                email: document.getElementById("email").value,
+                mobile: document.getElementById("mobile").value,
+                password: document.getElementById("password").value,
+                address: document.getElementById("address").value
+            };
+
+            const message = document.getElementById("message");
+            const button = document.getElementById("registerButton");
+
+            button.disabled = true;
+            button.innerText = "Registering...";
+
+            try {
+
+                const response = await fetch("/api/users", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(user)
+                });
+
+                if (response.ok) {
+
+                    message.style.color = "green";
+                    message.textContent = "Registration Successful!";
+
+                    document.getElementById("registerForm").reset();
+
+                } else {
+
+                    message.style.color = "red";
+                    message.textContent =
+                        "Registration failed. Email may already exist.";
+
+                }
+
+            } catch (error) {
+
+                message.style.color = "red";
+                message.textContent = "Server connection failed.";
+
+            }
+
+            button.disabled = false;
+            button.innerText = "Create Account";
+
+        });
+
+    </script>
+
+</body>
+</html>

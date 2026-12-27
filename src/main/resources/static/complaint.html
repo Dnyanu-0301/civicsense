@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicSense | Submit Complaint</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f3f6fc;
+        }
+
+        .complaint-navbar {
+            background: #12336b;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .complaint-navbar .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.17);
+        }
+
+        .complaint-wrapper {
+            padding: 40px 15px;
+        }
+
+        .complaint-container {
+            max-width: 650px;
+            margin: auto;
+            padding: 38px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 28px rgba(18,51,107,0.09);
+        }
+
+        .complaint-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 17px;
+            background: #eaf2ff;
+            color: #12336b;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+        }
+
+        .complaint-container h2 {
+            text-align: center;
+            color: #12336b;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .form-subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #263b5e;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5deeb;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #2875c7;
+            box-shadow: 0 0 0 3px rgba(40,117,199,0.12);
+        }
+
+        .form-group textarea {
+            min-height: 125px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+        }
+
+        .optional-label {
+            color: #8794a8;
+            font-weight: normal;
+            font-size: 12px;
+        }
+
+        .complaint-container button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(120deg, #12336b, #2875c7);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .complaint-container button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(18,51,107,0.2);
+        }
+
+        .complaint-container button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 17px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .complaint-footer {
+            background: #12336b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .complaint-navbar {
+                flex-direction: column;
+            }
+
+            .complaint-container {
+                padding: 27px 20px;
+            }
+
+            .complaint-container h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="complaint-navbar">
+
+        <div class="logo">CivicSense</div>
+
+        <div class="nav-links">
+            <a href="/dashboard.html">Dashboard</a>
+            <a href="/">Home</a>
+        </div>
+
+    </nav>
+
+    <!-- Complaint Form -->
+    <div class="complaint-wrapper">
+
+        <div class="complaint-container">
+
+            <div class="complaint-icon">📝</div>
+
+            <h2>Submit Your Complaint</h2>
+
+            <p class="form-subtitle">
+                Help us improve your city by reporting civic issues.
+            </p>
+
+            <form id="complaintForm">
+
+                <div class="form-group">
+                    <label for="title">Complaint Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Enter complaint title"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        placeholder="Describe your problem in detail"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Road">Road</option>
+                        <option value="Water">Water</option>
+                        <option value="Garbage">Garbage</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Drainage">Drainage</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Enter your location"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageUrl">
+                        Image URL
+                        <span class="optional-label">(Optional)</span>
+                    </label>
+
+                    <input
+                        type="url"
+                        id="imageUrl"
+                        placeholder="Enter image URL">
+                </div>
+
+                <button type="submit" id="submitButton">
+                    Submit Complaint
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="complaint-footer">
+        © 2026 CivicSense. All Rights Reserved.
+    </footer>
+
+    <!-- Complaint Submission Functionality -->
+    <script>
+
+        document.getElementById("complaintForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const complaint = {
+
+                title: document.getElementById("title").value,
+
+                description: document.getElementById("description").value,
+
+                category: document.getElementById("category").value,
+
+                location: document.getElementById("location").value,
+
+                imageUrl: document.getElementById("imageUrl").value
+
+            };
+
+            const message = document.getElementById("message");
+            const button = document.getElementById("submitButton");
+
+            button.disabled = true;
+            button.innerText = "Submitting...";
+
+            try {
+
+                const response = await fetch("/api/issues", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(complaint)
+                });
+
+                if (response.ok) {
+
+                    message.innerText =
+                        "Complaint submitted successfully!";
+
+                    message.style.color = "green";
+
+                    document.getElementById("complaintForm").reset();
+
+                } else {
+
+                    message.innerText =
+                        "Complaint submission failed.";
+
+                    message.style.color = "red";
+
+                }
+
+            } catch (error) {
+
+                message.innerText =
+                    "Server error. Please try again.";
+
+                message.style.color = "red";
+
+            }
+
+            button.disabled = false;
+            button.innerText = "Submit Complaint";
+
+        });
+
+    </script>
+
+</body>
+</html>

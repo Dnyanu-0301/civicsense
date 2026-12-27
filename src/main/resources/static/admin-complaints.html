@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Complaints | CivicSense Admin</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f7fc;
+            color: #263445;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #102a43, #183b56);
+            color: white;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #dbeafe;
+            font-size: 15px;
+        }
+
+        nav {
+            background: #102a43;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 15px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #2583c5;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            color: #183b56;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        #complaintList {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        .complaint-card {
+            background: white;
+            padding: 24px;
+            border-radius: 13px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(15, 42, 67, 0.06);
+            transition: 0.3s;
+        }
+
+        .complaint-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(15, 42, 67, 0.11);
+        }
+
+        .complaint-card h3 {
+            color: #183b56;
+            font-size: 20px;
+            margin-bottom: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 11px;
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint-card p strong {
+            color: #263445;
+        }
+
+        .status-label {
+            display: inline-block;
+            background: #eaf2ff;
+            color: #185a96;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 17px;
+        }
+
+        .status-control {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 18px;
+            margin-top: 8px;
+        }
+
+        .status-control label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            color: #334155;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 13px;
+        }
+
+        select:focus {
+            border-color: #2583c5;
+            box-shadow: 0 0 0 3px rgba(37, 131, 197, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #183b56, #2583c5);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #102a43;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin: 22px 0;
+            padding: 13px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 12px;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .loading-message {
+            color: #64748b;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer {
+            background: #102a43;
+            color: #dbeafe;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 23px;
+            }
+
+            nav {
+                gap: 5px;
+            }
+
+            nav a {
+                padding: 9px 11px;
+                font-size: 13px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 14px;
+            }
+
+            .page-heading h2 {
+                font-size: 23px;
+            }
+
+            #complaintList {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CivicSense Admin Panel</h1>
+        <p>Manage and monitor citizen complaints</p>
+    </header>
+
+    <nav>
+        <a href="/admin-dashboard.html">Dashboard</a>
+        <a href="/admin-users.html">Manage Users</a>
+        <a href="/admin-complaints.html" class="active">All Complaints</a>
+        <a href="/admin-login.html" onclick="logoutAdmin(event)">Logout</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-heading">
+            <h2>All Citizen Complaints</h2>
+            <p>View complaints and update their current status.</p>
+        </div>
+
+        <div id="complaintList">
+            <p class="loading-message">Loading complaints...</p>
+        </div>
+
+        <p id="message" class="message"></p>
+
+    </div>
+
+    <footer>
+        <p>© 2026 CivicSense | Smart Civic Complaint Management System</p>
+    </footer>
+
+    <script>
+
+        async function loadComplaints() {
+
+            const complaintList = document.getElementById("complaintList");
+
+            complaintList.innerHTML =
+                '<p class="loading-message">Loading complaints...</p>';
+
+            try {
+
+                const response = await fetch("/api/issues");
+
+                if (!response.ok) {
+
+                    complaintList.innerHTML =
+                        '<div class="empty-message">Unable to load complaints. Error: ' +
+                        response.status + '</div>';
+
+                    return;
+                }
+
+                const complaints = await response.json();
+
+                complaintList.innerHTML = "";
+
+                if (!Array.isArray(complaints) || complaints.length === 0) {
+
+                    complaintList.innerHTML =
+                        '<div class="empty-message">No complaints found.</div>';
+
+                    return;
+                }
+
+                complaints.forEach(complaint => {
+
+                    const card = document.createElement("div");
+                    card.className = "complaint-card";
+
+                    const title = document.createElement("h3");
+                    title.textContent =
+                        complaint.title || "Untitled Complaint";
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        "Description: " +
+                        (complaint.description || "Not available");
+
+                    const category = document.createElement("p");
+                    category.textContent =
+                        "Category: " +
+                        (complaint.category || "Not available");
+
+                    const location = document.createElement("p");
+                    location.textContent =
+                        "Location: " +
+                        (complaint.location || "Not available");
+
+                    const status = document.createElement("p");
+                    status.className = "status-label";
+                    status.textContent =
+                        "Status: " +
+                        (complaint.status || "PENDING");
+
+                    const statusControl = document.createElement("div");
+                    statusControl.className = "status-control";
+
+                    const label = document.createElement("label");
+                    label.textContent = "Update Complaint Status";
+
+                    const select = document.createElement("select");
+
+                    const statusOptions = [
+                        { value: "PENDING", label: "Pending" },
+                        { value: "IN_PROGRESS", label: "In Progress" },
+                        { value: "RESOLVED", label: "Resolved" }
+                    ];
+
+                    statusOptions.forEach(optionData => {
+
+                        const option = document.createElement("option");
+
+                        option.value = optionData.value;
+                        option.textContent = optionData.label;
+
+                        select.appendChild(option);
+
+                    });
+
+                    select.value =
+                        (complaint.status || "PENDING").toUpperCase();
+
+                    const button = document.createElement("button");
+                    button.textContent = "Update Status";
+
+                    button.addEventListener("click", async function() {
+
+                        button.disabled = true;
+                        button.textContent = "Updating...";
+
+                        await updateStatus(
+                            complaint.id,
+                            select.value
+                        );
+
+                        button.disabled = false;
+                        button.textContent = "Update Status";
+
+                    });
+
+                    statusControl.appendChild(label);
+                    statusControl.appendChild(select);
+                    statusControl.appendChild(button);
+
+                    card.appendChild(title);
+                    card.appendChild(description);
+                    card.appendChild(category);
+                    card.appendChild(location);
+                    card.appendChild(status);
+                    card.appendChild(statusControl);
+
+                    complaintList.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                complaintList.innerHTML =
+                    '<div class="empty-message">Error connecting to server.</div>';
+
+            }
+
+        }
+
+
+        async function updateStatus(id, status) {
+
+            try {
+
+                const response = await fetch(
+                    "/api/issues/" + id + "/status?status=" + status,
+                    {
+                        method: "PUT"
+                    }
+                );
+
+                if (response.ok) {
+
+                    document.getElementById("message").textContent =
+                        "Complaint status updated successfully!";
+
+                    document.getElementById("message").style.color = "green";
+                    document.getElementById("message").style.background = "#dcfce7";
+
+                    await loadComplaints();
+
+                } else {
+
+                    document.getElementById("message").textContent =
+                        "Unable to update complaint status. Error: " +
+                        response.status;
+
+                    document.getElementById("message").style.color = "red";
+                    document.getElementById("message").style.background = "#fee2e2";
+
+                }
+
+            } catch (error) {
+
+                document.getElementById("message").textContent =
+                    "Server connection error.";
+
+                document.getElementById("message").style.color = "red";
+                document.getElementById("message").style.background = "#fee2e2";
+
+            }
+
+        }
+
+
+        async function logoutAdmin(event) {
+
+            event.preventDefault();
+
+            try {
+
+                const response = await fetch("/api/admin/auth/logout", {
+                    method: "POST"
+                });
+
+                if (response.ok) {
+                    window.location.replace("/admin-login.html");
+                } else {
+                    alert("Unable to logout. Please try again.");
+                }
+
+            } catch (error) {
+
+                alert("Server connection error during logout.");
+
+            }
+
+        }
+
+        loadComplaints();
+
+    </script>
+
+</body>
+</html>
