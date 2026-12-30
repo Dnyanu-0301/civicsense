@@ -28,7 +28,7 @@ public class CivicIssueController {
     @Autowired
     private CivicIssueRepository civicIssueRepository;
 
-    // CITIZEN: Submit complaint
+    // CITIZEN: Submit complaint with GPS location
     @PostMapping
     public ResponseEntity<?> createIssue(
             @RequestBody CivicIssue issue,
@@ -42,8 +42,27 @@ public class CivicIssueController {
                     .body("Citizen not found");
         }
 
+        // Validate GPS coordinates if provided
+        if (issue.getLatitude() != null
+                && (issue.getLatitude() < -90
+                || issue.getLatitude() > 90)) {
+
+            return ResponseEntity.badRequest()
+                    .body("Invalid latitude");
+        }
+
+        if (issue.getLongitude() != null
+                && (issue.getLongitude() < -180
+                || issue.getLongitude() > 180)) {
+
+            return ResponseEntity.badRequest()
+                    .body("Invalid longitude");
+        }
+
+        // Assign complaint to logged-in citizen
         issue.setCitizen(citizen);
 
+        // Save complaint including GPS coordinates
         CivicIssue savedIssue =
                 civicIssueService.saveIssue(issue);
 

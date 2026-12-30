@@ -1,19 +1,14 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>CivicSense | Submit Complaint</title>
-
     <link rel="stylesheet" href="/css/style.css">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             min-height: 100vh;
@@ -47,7 +42,6 @@
             text-decoration: none;
             padding: 9px 13px;
             border-radius: 7px;
-            transition: 0.3s;
         }
 
         .nav-links a:hover {
@@ -116,7 +110,6 @@
             outline: none;
             font-size: 15px;
             background: white;
-            transition: 0.3s;
         }
 
         .form-group input:focus,
@@ -161,6 +154,33 @@
             cursor: not-allowed;
         }
 
+        .location-button {
+            margin-top: 10px;
+            background: #eaf2ff !important;
+            color: #12336b !important;
+            border: 1px solid #c8dafa !important;
+        }
+
+        .location-button:hover {
+            background: #dceaff !important;
+        }
+
+        .location-info {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f0f7ff;
+            color: #263b5e;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        #locationMessage {
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
         #message {
             text-align: center;
             margin-top: 17px;
@@ -195,173 +215,291 @@
 
 <body>
 
-    <!-- Navigation -->
-    <nav class="complaint-navbar">
+<nav class="complaint-navbar">
+    <div class="logo">CivicSense</div>
+    <div class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/">Home</a>
+    </div>
+</nav>
 
-        <div class="logo">CivicSense</div>
+<div class="complaint-wrapper">
+    <div class="complaint-container">
 
-        <div class="nav-links">
-            <a href="/dashboard.html">Dashboard</a>
-            <a href="/">Home</a>
-        </div>
+        <div class="complaint-icon">📝</div>
 
-    </nav>
+        <h2>Submit Your Complaint</h2>
 
-    <!-- Complaint Form -->
-    <div class="complaint-wrapper">
+        <p class="form-subtitle">
+            Help us improve your city by reporting civic issues.
+        </p>
 
-        <div class="complaint-container">
+        <form id="complaintForm">
 
-            <div class="complaint-icon">📝</div>
+            <div class="form-group">
+                <label for="title">Complaint Title</label>
+                <input type="text" id="title"
+                       placeholder="Enter complaint title" required>
+            </div>
 
-            <h2>Submit Your Complaint</h2>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description"
+                    placeholder="Describe your problem in detail"
+                    required></textarea>
+            </div>
 
-            <p class="form-subtitle">
-                Help us improve your city by reporting civic issues.
-            </p>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Road">Road</option>
+                    <option value="Water">Water</option>
+                    <option value="Garbage">Garbage</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Drainage">Drainage</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
 
-            <form id="complaintForm">
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location"
+                       placeholder="Enter area, street or landmark"
+                       required>
 
-                <div class="form-group">
-                    <label for="title">Complaint Title</label>
-                    <input
-                        type="text"
-                        id="title"
-                        placeholder="Enter complaint title"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label for="description">Description</label>
-                    <textarea
-                        id="description"
-                        placeholder="Describe your problem in detail"
-                        required></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="category">Category</label>
-
-                    <select id="category" required>
-                        <option value="">Select Category</option>
-                        <option value="Road">Road</option>
-                        <option value="Water">Water</option>
-                        <option value="Garbage">Garbage</option>
-                        <option value="Electricity">Electricity</option>
-                        <option value="Drainage">Drainage</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="location">Location</label>
-                    <input
-                        type="text"
-                        id="location"
-                        placeholder="Enter your location"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label for="imageUrl">
-                        Image URL
-                        <span class="optional-label">(Optional)</span>
-                    </label>
-
-                    <input
-                        type="url"
-                        id="imageUrl"
-                        placeholder="Enter image URL">
-                </div>
-
-                <button type="submit" id="submitButton">
-                    Submit Complaint
+                <button type="button" class="location-button"
+                        id="getLocationButton">
+                    📍 Use My Current Location
                 </button>
 
-            </form>
+                <p id="locationMessage">
+                    GPS location is optional. You can enter your location manually.
+                </p>
 
-            <p id="message"></p>
+                <div class="location-info" id="locationInfo"
+                     style="display:none;">
+                    <strong>Captured GPS Coordinates</strong><br>
+                    Latitude: <span id="latitudeText"></span><br>
+                    Longitude: <span id="longitudeText"></span>
+                </div>
 
-        </div>
+                <input type="hidden" id="latitude">
+                <input type="hidden" id="longitude">
+            </div>
+
+            <div class="form-group">
+                <label for="imageUrl">
+                    Image URL
+                    <span class="optional-label">(Optional)</span>
+                </label>
+                <input type="url" id="imageUrl"
+                       placeholder="Enter image URL">
+            </div>
+
+            <button type="submit" id="submitButton">
+                Submit Complaint
+            </button>
+
+        </form>
+
+        <p id="message"></p>
 
     </div>
+</div>
 
-    <!-- Footer -->
-    <footer class="complaint-footer">
-        © 2026 CivicSense. All Rights Reserved.
-    </footer>
+<footer class="complaint-footer">
+    © 2026 CivicSense. All Rights Reserved.
+</footer>
 
-    <!-- Complaint Submission Functionality -->
-    <script>
+<script>
 
-        document.getElementById("complaintForm")
-        .addEventListener("submit", async function(event) {
+    let currentLatitude = null;
+    let currentLongitude = null;
 
-            event.preventDefault();
+    // Capture current GPS location
+    document.getElementById("getLocationButton")
+    .addEventListener("click", function() {
 
-            const complaint = {
+        const locationMessage =
+            document.getElementById("locationMessage");
 
-                title: document.getElementById("title").value,
+        const locationButton =
+            document.getElementById("getLocationButton");
 
-                description: document.getElementById("description").value,
+        if (!navigator.geolocation) {
+            locationMessage.innerText =
+                "GPS is not supported by this browser.";
+            locationMessage.style.color = "red";
+            return;
+        }
 
-                category: document.getElementById("category").value,
+        locationButton.disabled = true;
+        locationButton.innerText = "Getting Location...";
 
-                location: document.getElementById("location").value,
+        locationMessage.innerText =
+            "Please allow location permission.";
 
-                imageUrl: document.getElementById("imageUrl").value
+        navigator.geolocation.getCurrentPosition(
 
-            };
+            function(position) {
 
-            const message = document.getElementById("message");
-            const button = document.getElementById("submitButton");
+                currentLatitude = position.coords.latitude;
+                currentLongitude = position.coords.longitude;
 
-            button.disabled = true;
-            button.innerText = "Submitting...";
+                document.getElementById("latitude").value =
+                    currentLatitude;
 
-            try {
+                document.getElementById("longitude").value =
+                    currentLongitude;
 
-                const response = await fetch("/api/issues", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(complaint)
-                });
+                document.getElementById("latitudeText").innerText =
+                    currentLatitude.toFixed(6);
 
-                if (response.ok) {
+                document.getElementById("longitudeText").innerText =
+                    currentLongitude.toFixed(6);
 
-                    message.innerText =
-                        "Complaint submitted successfully!";
+                document.getElementById("locationInfo").style.display =
+                    "block";
 
-                    message.style.color = "green";
+                locationMessage.innerText =
+                    "✓ Location captured successfully!";
 
-                    document.getElementById("complaintForm").reset();
+                locationMessage.style.color = "green";
 
-                } else {
+                locationButton.disabled = false;
+                locationButton.innerText =
+                    "📍 Update My Current Location";
 
-                    message.innerText =
-                        "Complaint submission failed.";
+            },
 
-                    message.style.color = "red";
+            function(error) {
 
+                let errorMessage = "Unable to get your location.";
+
+                if (error.code === 1) {
+                    errorMessage =
+                        "Location permission denied. Please allow GPS access.";
+                } else if (error.code === 2) {
+                    errorMessage =
+                        "Location information is unavailable.";
+                } else if (error.code === 3) {
+                    errorMessage =
+                        "Location request timed out. Please try again.";
                 }
 
-            } catch (error) {
+                locationMessage.innerText = errorMessage;
+                locationMessage.style.color = "red";
+
+                locationButton.disabled = false;
+                locationButton.innerText =
+                    "📍 Use My Current Location";
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
+            }
+
+        );
+
+    });
+
+
+    // Submit complaint
+    document.getElementById("complaintForm")
+    .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const complaint = {
+
+            title: document.getElementById("title").value,
+
+            description:
+                document.getElementById("description").value,
+
+            category:
+                document.getElementById("category").value,
+
+            location:
+                document.getElementById("location").value,
+
+            latitude: currentLatitude,
+
+            longitude: currentLongitude,
+
+            imageUrl:
+                document.getElementById("imageUrl").value
+
+        };
+
+        const message = document.getElementById("message");
+
+        const button =
+            document.getElementById("submitButton");
+
+        button.disabled = true;
+        button.innerText = "Submitting...";
+
+        try {
+
+            const response = await fetch("/api/issues", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(complaint)
+
+            });
+
+            if (response.ok) {
 
                 message.innerText =
-                    "Server error. Please try again.";
+                    "Complaint submitted successfully!";
+
+                message.style.color = "green";
+
+                document.getElementById("complaintForm").reset();
+
+                currentLatitude = null;
+                currentLongitude = null;
+
+                document.getElementById("locationInfo").style.display =
+                    "none";
+
+                document.getElementById("locationMessage").innerText =
+                    "GPS location is optional. You can enter your location manually.";
+
+            } else {
+
+                message.innerText =
+                    "Complaint submission failed.";
 
                 message.style.color = "red";
 
             }
 
-            button.disabled = false;
-            button.innerText = "Submit Complaint";
+        } catch (error) {
 
-        });
+            message.innerText =
+                "Server error. Please try again.";
 
-    </script>
+            message.style.color = "red";
+
+        }
+
+        button.disabled = false;
+        button.innerText = "Submit Complaint";
+
+    });
+
+</script>
 
 </body>
 </html>

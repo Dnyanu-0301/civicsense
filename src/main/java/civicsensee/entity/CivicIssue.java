@@ -23,6 +23,10 @@ public class CivicIssue {
 
     private String location;
 
+    private Double latitude;
+
+    private Double longitude;
+
     private String imageUrl;
 
     private String status = "PENDING";
@@ -75,6 +79,22 @@ public class CivicIssue {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
     }
 
     public String getImageUrl() {

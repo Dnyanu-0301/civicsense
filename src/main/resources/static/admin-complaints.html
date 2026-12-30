@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -133,6 +132,37 @@
             margin-bottom: 17px;
         }
 
+        .map-info {
+            background: #f0f7ff;
+            border: 1px solid #cfe2fa;
+            border-radius: 9px;
+            padding: 13px;
+            margin: 15px 0;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .map-link {
+            display: inline-block;
+            background: #16804a;
+            color: white;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .map-link:hover {
+            background: #11643a;
+        }
+
+        .no-location {
+            color: #b45309;
+            font-weight: bold;
+        }
+
         .status-control {
             border-top: 1px solid #e2e8f0;
             padding-top: 18px;
@@ -251,244 +281,297 @@
 
 <body>
 
-    <header>
-        <h1>CivicSense Admin Panel</h1>
-        <p>Manage and monitor citizen complaints</p>
-    </header>
+<header>
+    <h1>CivicSense Admin Panel</h1>
+    <p>Manage and monitor citizen complaints</p>
+</header>
 
-    <nav>
-        <a href="/admin-dashboard.html">Dashboard</a>
-        <a href="/admin-users.html">Manage Users</a>
-        <a href="/admin-complaints.html" class="active">All Complaints</a>
-        <a href="/admin-login.html" onclick="logoutAdmin(event)">Logout</a>
-    </nav>
+<nav>
+    <a href="/admin-dashboard.html">Dashboard</a>
+    <a href="/admin-users.html">Manage Users</a>
+    <a href="/admin-complaints.html" class="active">All Complaints</a>
+    <a href="/admin-login.html" onclick="logoutAdmin(event)">Logout</a>
+</nav>
 
-    <div class="container">
+<div class="container">
 
-        <div class="page-heading">
-            <h2>All Citizen Complaints</h2>
-            <p>View complaints and update their current status.</p>
-        </div>
-
-        <div id="complaintList">
-            <p class="loading-message">Loading complaints...</p>
-        </div>
-
-        <p id="message" class="message"></p>
-
+    <div class="page-heading">
+        <h2>All Citizen Complaints</h2>
+        <p>View complaints, their exact GPS locations and update their status.</p>
     </div>
 
-    <footer>
-        <p>© 2026 CivicSense | Smart Civic Complaint Management System</p>
-    </footer>
+    <div id="complaintList">
+        <p class="loading-message">Loading complaints...</p>
+    </div>
 
-    <script>
+    <p id="message" class="message"></p>
 
-        async function loadComplaints() {
+</div>
 
-            const complaintList = document.getElementById("complaintList");
+<footer>
+    <p>© 2026 CivicSense | Smart Civic Complaint Management System</p>
+</footer>
 
-            complaintList.innerHTML =
-                '<p class="loading-message">Loading complaints...</p>';
+<script>
 
-            try {
+    async function loadComplaints() {
 
-                const response = await fetch("/api/issues");
+        const complaintList =
+            document.getElementById("complaintList");
 
-                if (!response.ok) {
+        complaintList.innerHTML =
+            '<p class="loading-message">Loading complaints...</p>';
 
-                    complaintList.innerHTML =
-                        '<div class="empty-message">Unable to load complaints. Error: ' +
-                        response.status + '</div>';
+        try {
 
-                    return;
-                }
+            const response = await fetch("/api/issues");
 
-                const complaints = await response.json();
-
-                complaintList.innerHTML = "";
-
-                if (!Array.isArray(complaints) || complaints.length === 0) {
-
-                    complaintList.innerHTML =
-                        '<div class="empty-message">No complaints found.</div>';
-
-                    return;
-                }
-
-                complaints.forEach(complaint => {
-
-                    const card = document.createElement("div");
-                    card.className = "complaint-card";
-
-                    const title = document.createElement("h3");
-                    title.textContent =
-                        complaint.title || "Untitled Complaint";
-
-                    const description = document.createElement("p");
-                    description.textContent =
-                        "Description: " +
-                        (complaint.description || "Not available");
-
-                    const category = document.createElement("p");
-                    category.textContent =
-                        "Category: " +
-                        (complaint.category || "Not available");
-
-                    const location = document.createElement("p");
-                    location.textContent =
-                        "Location: " +
-                        (complaint.location || "Not available");
-
-                    const status = document.createElement("p");
-                    status.className = "status-label";
-                    status.textContent =
-                        "Status: " +
-                        (complaint.status || "PENDING");
-
-                    const statusControl = document.createElement("div");
-                    statusControl.className = "status-control";
-
-                    const label = document.createElement("label");
-                    label.textContent = "Update Complaint Status";
-
-                    const select = document.createElement("select");
-
-                    const statusOptions = [
-                        { value: "PENDING", label: "Pending" },
-                        { value: "IN_PROGRESS", label: "In Progress" },
-                        { value: "RESOLVED", label: "Resolved" }
-                    ];
-
-                    statusOptions.forEach(optionData => {
-
-                        const option = document.createElement("option");
-
-                        option.value = optionData.value;
-                        option.textContent = optionData.label;
-
-                        select.appendChild(option);
-
-                    });
-
-                    select.value =
-                        (complaint.status || "PENDING").toUpperCase();
-
-                    const button = document.createElement("button");
-                    button.textContent = "Update Status";
-
-                    button.addEventListener("click", async function() {
-
-                        button.disabled = true;
-                        button.textContent = "Updating...";
-
-                        await updateStatus(
-                            complaint.id,
-                            select.value
-                        );
-
-                        button.disabled = false;
-                        button.textContent = "Update Status";
-
-                    });
-
-                    statusControl.appendChild(label);
-                    statusControl.appendChild(select);
-                    statusControl.appendChild(button);
-
-                    card.appendChild(title);
-                    card.appendChild(description);
-                    card.appendChild(category);
-                    card.appendChild(location);
-                    card.appendChild(status);
-                    card.appendChild(statusControl);
-
-                    complaintList.appendChild(card);
-
-                });
-
-            } catch (error) {
-
+            if (!response.ok) {
                 complaintList.innerHTML =
-                    '<div class="empty-message">Error connecting to server.</div>';
-
+                    '<div class="empty-message">Unable to load complaints. Error: ' +
+                    response.status + '</div>';
+                return;
             }
 
-        }
+            const complaints = await response.json();
 
+            complaintList.innerHTML = "";
 
-        async function updateStatus(id, status) {
+            if (!Array.isArray(complaints) || complaints.length === 0) {
+                complaintList.innerHTML =
+                    '<div class="empty-message">No complaints found.</div>';
+                return;
+            }
 
-            try {
+            complaints.forEach(complaint => {
 
-                const response = await fetch(
-                    "/api/issues/" + id + "/status?status=" + status,
-                    {
-                        method: "PUT"
-                    }
-                );
+                const card = document.createElement("div");
+                card.className = "complaint-card";
 
-                if (response.ok) {
+                const title = document.createElement("h3");
+                title.textContent =
+                    complaint.title || "Untitled Complaint";
 
-                    document.getElementById("message").textContent =
-                        "Complaint status updated successfully!";
+                const description = document.createElement("p");
+                description.textContent =
+                    "Description: " +
+                    (complaint.description || "Not available");
 
-                    document.getElementById("message").style.color = "green";
-                    document.getElementById("message").style.background = "#dcfce7";
+                const category = document.createElement("p");
+                category.textContent =
+                    "Category: " +
+                    (complaint.category || "Not available");
 
-                    await loadComplaints();
+                const location = document.createElement("p");
+                location.textContent =
+                    "Location: " +
+                    (complaint.location || "Not available");
+
+                const status = document.createElement("p");
+                status.className = "status-label";
+                status.textContent =
+                    "Status: " +
+                    (complaint.status || "PENDING");
+
+                // GPS location section
+                const mapInfo = document.createElement("div");
+                mapInfo.className = "map-info";
+
+                const hasCoordinates =
+                    Number.isFinite(complaint.latitude) &&
+                    Number.isFinite(complaint.longitude) &&
+                    complaint.latitude >= -90 &&
+                    complaint.latitude <= 90 &&
+                    complaint.longitude >= -180 &&
+                    complaint.longitude <= 180;
+
+                if (hasCoordinates) {
+
+                    const coordinates = document.createElement("div");
+
+                    coordinates.textContent =
+                        "Latitude: " + complaint.latitude.toFixed(6) +
+                        "\nLongitude: " + complaint.longitude.toFixed(6);
+
+                    coordinates.style.whiteSpace = "pre-line";
+
+                    mapInfo.appendChild(coordinates);
+
+                    const mapLink = document.createElement("a");
+
+                    mapLink.className = "map-link";
+                    mapLink.textContent = "📍 View on Google Maps";
+
+                    mapLink.href =
+                        "https://www.google.com/maps?q=" +
+                        encodeURIComponent(
+                            complaint.latitude + "," + complaint.longitude
+                        );
+
+                    mapLink.target = "_blank";
+                    mapLink.rel = "noopener noreferrer";
+
+                    mapInfo.appendChild(mapLink);
 
                 } else {
 
-                    document.getElementById("message").textContent =
-                        "Unable to update complaint status. Error: " +
-                        response.status;
+                    const noLocation =
+                        document.createElement("span");
 
-                    document.getElementById("message").style.color = "red";
-                    document.getElementById("message").style.background = "#fee2e2";
+                    noLocation.className = "no-location";
+                    noLocation.textContent =
+                        "GPS coordinates not available for this complaint.";
 
+                    mapInfo.appendChild(noLocation);
                 }
 
-            } catch (error) {
+                // Status update section
+                const statusControl =
+                    document.createElement("div");
+
+                statusControl.className = "status-control";
+
+                const label = document.createElement("label");
+                label.textContent = "Update Complaint Status";
+
+                const select = document.createElement("select");
+
+                const statusOptions = [
+                    { value: "PENDING", label: "Pending" },
+                    { value: "IN_PROGRESS", label: "In Progress" },
+                    { value: "RESOLVED", label: "Resolved" }
+                ];
+
+                statusOptions.forEach(optionData => {
+
+                    const option = document.createElement("option");
+
+                    option.value = optionData.value;
+                    option.textContent = optionData.label;
+
+                    select.appendChild(option);
+
+                });
+
+                select.value =
+                    (complaint.status || "PENDING").toUpperCase();
+
+                const button = document.createElement("button");
+                button.textContent = "Update Status";
+
+                button.addEventListener("click", async function() {
+
+                    button.disabled = true;
+                    button.textContent = "Updating...";
+
+                    await updateStatus(
+                        complaint.id,
+                        select.value
+                    );
+
+                    button.disabled = false;
+                    button.textContent = "Update Status";
+
+                });
+
+                statusControl.appendChild(label);
+                statusControl.appendChild(select);
+                statusControl.appendChild(button);
+
+                card.appendChild(title);
+                card.appendChild(description);
+                card.appendChild(category);
+                card.appendChild(location);
+                card.appendChild(status);
+                card.appendChild(mapInfo);
+                card.appendChild(statusControl);
+
+                complaintList.appendChild(card);
+
+            });
+
+        } catch (error) {
+
+            complaintList.innerHTML =
+                '<div class="empty-message">Error connecting to server.</div>';
+
+        }
+
+    }
+
+
+    async function updateStatus(id, status) {
+
+        try {
+
+            const response = await fetch(
+                "/api/issues/" + id + "/status?status=" + status,
+                {
+                    method: "PUT"
+                }
+            );
+
+            if (response.ok) {
 
                 document.getElementById("message").textContent =
-                    "Server connection error.";
+                    "Complaint status updated successfully!";
+
+                document.getElementById("message").style.color = "green";
+                document.getElementById("message").style.background = "#dcfce7";
+
+                await loadComplaints();
+
+            } else {
+
+                document.getElementById("message").textContent =
+                    "Unable to update complaint status. Error: " +
+                    response.status;
 
                 document.getElementById("message").style.color = "red";
                 document.getElementById("message").style.background = "#fee2e2";
 
             }
 
+        } catch (error) {
+
+            document.getElementById("message").textContent =
+                "Server connection error.";
+
+            document.getElementById("message").style.color = "red";
+            document.getElementById("message").style.background = "#fee2e2";
+
         }
 
+    }
 
-        async function logoutAdmin(event) {
 
-            event.preventDefault();
+    async function logoutAdmin(event) {
 
-            try {
+        event.preventDefault();
 
-                const response = await fetch("/api/admin/auth/logout", {
-                    method: "POST"
-                });
+        try {
 
-                if (response.ok) {
-                    window.location.replace("/admin-login.html");
-                } else {
-                    alert("Unable to logout. Please try again.");
-                }
+            const response = await fetch("/api/admin/auth/logout", {
+                method: "POST"
+            });
 
-            } catch (error) {
-
-                alert("Server connection error during logout.");
-
+            if (response.ok) {
+                window.location.replace("/admin-login.html");
+            } else {
+                alert("Unable to logout. Please try again.");
             }
 
+        } catch (error) {
+
+            alert("Server connection error during logout.");
+
         }
 
-        loadComplaints();
+    }
 
-    </script>
+    loadComplaints();
+
+</script>
 
 </body>
 </html>
